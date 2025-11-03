@@ -5,11 +5,13 @@
   "license": "MIT",
   "scripts": {
     "start": "node dist/index.js",
-    "dev": "nodemon --watch 'src/**/*.ts' --exec 'ts-node -r tsconfig-paths/register' src/index.ts",
+    "dev": "nodemon --watch src --ext ts --exec \"yarn dev:start\"",
+    "dev:start": "ts-node -r tsconfig-paths/register src/index.ts",
     "build": "swc src -d ../../dist/api/dist --strip-leading-paths",
-    "migration:generate": "typeorm -d dist/database/datasource.js migration:generate",
-    "migration:run": "typeorm -d dist/database/datasource.js migration:run",
-    "migration:revert": "typeorm -d dist/database/datasource.js migration:revert"
+    "migration:generate": "typeorm -d ../../dist/api/dist/database/datasource.js migration:generate",
+    "migration:run": "typeorm -d ../../dist/api/dist/database/datasource.js migration:run",
+    "migration:revert": "typeorm -d ../../dist/api/dist/database/datasource.js migration:revert",
+    "seed": "ts-node -r tsconfig-paths/register src/seed.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
